@@ -150,7 +150,7 @@ def _send_admin_notification(email: str, settings: dict[str, str]) -> None:
     payload = {
         "from": settings["resend_from_email"],
         "to": [settings["admin_email"]],
-        "subject": "Novo pedido de acesso ao Lotomania Quant Research Engine",
+        "subject": "Novo pedido de acesso ao Meu Palpite",
         "text": (
             f"{email} solicitou acesso ao aplicativo.\n\n"
             "Entre no app com a conta administradora para aprovar ou recusar o pedido.\n"
@@ -312,7 +312,7 @@ def require_authenticated() -> bool:
                 _logout()
             return False
 
-    st.title("Acesso ao Lotomania Quant Research Engine")
+    st.title("Acesso ao Meu Palpite")
     login_tab, request_tab = st.tabs(["Entrar", "Solicitar acesso"])
     with login_tab:
         with st.form("auth_login_form"):

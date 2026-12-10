@@ -43,6 +43,8 @@ from game_ui import render_game_selector_panel, render_generated_games_gallery
 
 logger = logging.getLogger(__name__)
 
+AUTHENTICATION_ENABLED = False
+
 CACHE_DIR_PATH = Path(CACHE_DIR)
 CACHE_DIR_PATH.mkdir(parents=True, exist_ok=True)
 FEATURES_CACHE_FILE = CACHE_DIR_PATH / "dashboard_features.pkl"
@@ -964,11 +966,13 @@ def append_generated_games(new_games):
 
 
 def run_dashboard() -> None:
-    st.set_page_config(page_title="Lotomania Quant Research Engine", layout="wide")
-    from auth_ui import require_authenticated
+    st.set_page_config(page_title="Meu Palpite", layout="wide")
 
-    if not require_authenticated():
-        return
+    if AUTHENTICATION_ENABLED:
+        from auth_ui import require_authenticated
+
+        if not require_authenticated():
+            return
 
     selected_game = st.sidebar.radio("Jogo", ["Lotomania", "Lotofácil"], key="selected_lottery_game")
     if selected_game == "Lotofácil":
@@ -977,7 +981,7 @@ def run_dashboard() -> None:
         run_lotofacil_dashboard()
         return
 
-    st.title("Lotomania Quant Research Engine v2.0")
+    st.title("Meu Palpite")
 
     st.sidebar.header("Controles")
     montecarlo_runs = st.sidebar.slider("Simulações Monte Carlo", min_value=1000, max_value=20000, value=5000, step=1000)

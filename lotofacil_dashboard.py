@@ -981,7 +981,7 @@ def _render_evaluation(draws: pd.DataFrame, ticket_size: int) -> None:
 
 
 def run_lotofacil_dashboard() -> None:
-    st.title("Lotofácil · Análise e geração de apostas")
+    st.title("Meu Palpite · Lotofácil")
     st.sidebar.header("Controles da Lotofácil")
     ticket_size = st.sidebar.slider("Dezenas por aposta", 15, 20, 15, key="lotofacil_ticket_size")
     game_count = st.sidebar.slider("Quantidade de apostas", 1, 30, 5, key="lotofacil_game_count")

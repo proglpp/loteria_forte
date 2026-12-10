@@ -2,6 +2,10 @@
 
 The app uses Supabase Auth for email/password accounts and a private Supabase table for approval state. Passwords are handled by Supabase Auth and are never stored by this app. Resend is optional: without it, the administrator reviews pending requests in the app's admin area.
 
+## Current status
+
+The app is named **Meu Palpite** and authentication is disabled. Streamlit can be used without Supabase secrets or a login. The authentication implementation remains available in `auth_ui.py`; to re-enable it, set `AUTHENTICATION_ENABLED = True` in `dashboard.py` and configure the required secrets below.
+
 ## Configure Supabase
 
 1. Create a Supabase project.
@@ -18,7 +22,7 @@ The app uses Supabase Auth for email/password accounts and a private Supabase ta
 
 ## Local development
 
-Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`, then replace the placeholder values. The real `secrets.toml` is ignored by Git. Start the app with `streamlit run dashboard.py`.
+Start the app with `streamlit run dashboard.py`. Supabase secrets are not needed while authentication is disabled. To enable authentication, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`, then replace the placeholder values. The real `secrets.toml` is ignored by Git.
 
 ## Streamlit Community Cloud
 
