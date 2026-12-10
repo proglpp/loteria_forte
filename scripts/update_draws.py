@@ -1,12 +1,11 @@
 import json
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 import pandas as pd
 
 DATA_FILE = Path(__file__).resolve().parents[1] / 'data' / 'Lotomania.csv'
-API_URL = 'https://servicebus2.caixa.gov.br/portaldeloterias/api/lotomania'
+API_URL = 'https://servicebus3.caixa.gov.br/portaldeloterias/api/lotomania'
 DRAW_COLUMNS = [f'Bola{index}' for index in range(1, 21)]
 
 
@@ -50,8 +49,9 @@ def main() -> None:
 
     contests = list(range(current_contest + 1, latest_contest + 1))
     draws_by_contest = {latest_contest: latest}
-    with ThreadPoolExecutor(max_workers=5) as executor:
-        for draw in executor.map(fetch_draw, [contest for contest in contests if contest != latest_contest]):
+    for contest in contests:
+        if contest != latest_contest:
+            draw = fetch_draw(contest)
             draws_by_contest[int(draw['numero'])] = draw
 
     new_rows = [build_row(draws_by_contest[contest], list(df.columns)) for contest in contests]

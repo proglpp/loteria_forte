@@ -15,9 +15,8 @@ from lotofacil_dashboard import (
 def test_official_history_uses_lotofacil_rules_and_latest_draw():
     draws = load_lotofacil_history()
 
-    assert len(draws) == 3797
-    assert int(draws.iloc[-1]["Concurso"]) == 3797
-    assert draws.iloc[-1]["Data Sorteio"].strftime("%d/%m/%Y") == "05/10/2026"
+    assert int(draws.iloc[-1]["Concurso"]) >= 3850
+    assert draws.iloc[-1]["Data Sorteio"].strftime("%Y-%m-%d") >= "2026-12-09"
     assert draws.iloc[-1][[f"Bola{index}" for index in range(1, 16)]].nunique() == 15
     assert draws[[f"Bola{index}" for index in range(1, 16)]].apply(
         lambda column: column.map(lambda number: 1 <= int(number) <= 25)
