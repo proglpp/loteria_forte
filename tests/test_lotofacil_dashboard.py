@@ -23,6 +23,26 @@ def test_official_history_uses_lotofacil_rules_and_latest_draw():
     ).values.all()
 
 
+def test_history_cache_refreshes_when_file_changes(tmp_path):
+    path = tmp_path / "lotofacil.csv"
+    columns = ["Concurso", "Data Sorteio", *[f"Bola{index}" for index in range(1, 16)]]
+    numbers = [f"{number:02d}" for number in range(1, 16)]
+    first_draw = ";".join(["1", "09/12/2026", *numbers])
+    second_draw = ";".join(["2", "09/12/2026", *numbers])
+
+    path.write_text(";".join(columns) + "\n" + first_draw + "\n", encoding="utf-8-sig")
+    first = load_lotofacil_history(str(path))
+    path.write_text(
+        ";".join(columns) + "\n" + first_draw + "\n" + second_draw + "\n",
+        encoding="utf-8-sig",
+    )
+
+    updated = load_lotofacil_history(str(path))
+
+    assert len(first) == 1
+    assert int(updated.iloc[-1]["Concurso"]) == 2
+
+
 def test_simple_ticket_top_prize_probability_matches_official_odds():
     odds = lotofacil_ticket_odds(15)
 

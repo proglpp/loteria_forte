@@ -302,7 +302,7 @@ def render_movement_tab(draws: pd.DataFrame) -> None:
 
 
 @st.cache_data(show_spinner=False)
-def load_basic_draws():
+def load_basic_draws(data_version: tuple[int, int]):
     loader = LotomaniaDataLoader(DATA_FILE)
     draws = loader.load_data()
     statistics = build_statistics_report(draws)
@@ -1014,7 +1014,8 @@ def run_dashboard() -> None:
     exporter = Exporter(DATABASE_FILE)
 
     with st.spinner("Carregando dados e métricas básicas..."):
-        draws, statistics = load_basic_draws()
+        data_stat = DATA_FILE.stat()
+        draws, statistics = load_basic_draws((data_stat.st_mtime_ns, data_stat.st_size))
 
     # Try to pre-load cached heavy results into session_state so UI shows immediately
     try:

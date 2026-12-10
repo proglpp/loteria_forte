@@ -1,5 +1,6 @@
 import json
 from datetime import date
+from io import BytesIO
 from math import comb
 from pathlib import Path
 
@@ -30,9 +31,13 @@ FIBONACCI_NUMBERS = {"01", "02", "03", "05", "08", "13", "21"}
 PRIME_NUMBERS = {"02", "03", "05", "07", "11", "13", "17", "19", "23"}
 
 
-@st.cache_data(show_spinner=False)
 def load_lotofacil_history(data_file: str = str(DATA_FILE)) -> pd.DataFrame:
-    draws = pd.read_csv(data_file, sep=";", encoding="utf-8-sig", dtype=str)
+    return _load_lotofacil_history(Path(data_file).read_bytes())
+
+
+@st.cache_data(show_spinner=False)
+def _load_lotofacil_history(contents: bytes) -> pd.DataFrame:
+    draws = pd.read_csv(BytesIO(contents), sep=";", encoding="utf-8-sig", dtype=str)
     required = {"Concurso", "Data Sorteio", *DRAW_COLUMNS}
     missing = required.difference(draws.columns)
     if missing:
